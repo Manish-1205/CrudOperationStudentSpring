@@ -1,6 +1,9 @@
 package SpringDtoDemo.springdto.service;
 
 
+import SpringDtoDemo.springdto.dto.StudentMapper;
+import SpringDtoDemo.springdto.dto.StudentRequestDto;
+import SpringDtoDemo.springdto.dto.StudentResponseDto;
 import SpringDtoDemo.springdto.entity.Student;
 import SpringDtoDemo.springdto.repository.StudentRepository;
 import org.springframework.stereotype.Service;
@@ -19,14 +22,16 @@ public class StudentService {
     }
 
 
-    public Student createStudent(Student studentReq) {
-        Student studentRes = (Student) studentRepository.save(studentReq);
-        return studentRes;
+    public StudentResponseDto createStudent(StudentRequestDto studentRequestDto) {
+        Student studentDto = StudentMapper.toEntity(studentRequestDto);
+        Student studentRes = (Student) studentRepository.save(studentDto);
+
+        return StudentMapper.toResponseDto(studentDto);
     }
 
-    public Optional<Student> getStudent(Long id) {
-        Optional<Student> studentRes = studentRepository.findById(id);
-        return studentRes;
+    public Optional<StudentResponseDto> getStudent(Long id) {
+        return studentRepository.findById(id)
+                .map(StudentMapper::toResponseDto);
     }
 
     public List<Student> getAllStudent() {

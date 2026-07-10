@@ -1,0 +1,39 @@
+package SpringDtoDemo.springdto.dto;
+
+public class StudentRequestDto {
+    private String name ;
+    private String rollNo ;
+    private float score;
+
+    public StudentRequestDto(){}
+
+    public StudentRequestDto(String name, String rollNo, float score) {
+        this.name = name;
+        this.rollNo = rollNo;
+        this.score = score;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getRollNo() {
+        return rollNo;
+    }
+
+    public void setRollNo(String rollNo) {
+        this.rollNo = rollNo;
+    }
+
+    public float getScore() {
+        return score;
+    }
+
+    public void setScore(float score) {
+        this.score = score;
+    }
+}

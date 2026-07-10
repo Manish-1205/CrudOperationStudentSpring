@@ -18,6 +18,9 @@ public class Student {
         this.score = score;
     }
 
+    public Student() {
+    }
+
     public Long getId() {
         return id;
     }
