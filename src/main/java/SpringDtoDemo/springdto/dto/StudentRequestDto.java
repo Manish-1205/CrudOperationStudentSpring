@@ -1,10 +1,13 @@
 package SpringDtoDemo.springdto.dto;
 
+import jakarta.validation.constraints.NotNull;
 import org.springframework.stereotype.Component;
 
 @Component
 public class StudentRequestDto {
+    @NotNull
     private String name ;
+    @NotNull
     private String rollNo ;
     private float score;
 
