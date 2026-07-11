@@ -1,7 +1,9 @@
 package SpringDtoDemo.springdto.dto;
 
 import SpringDtoDemo.springdto.entity.Student;
+import org.springframework.stereotype.Component;
 
+@Component
 public class StudentMapper {
 
     public static Student toEntity(StudentRequestDto studentRequestDto){

@@ -1,5 +1,8 @@
 package SpringDtoDemo.springdto.dto;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class StudentRequestDto {
     private String name ;
     private String rollNo ;
