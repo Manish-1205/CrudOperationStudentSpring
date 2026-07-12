@@ -4,6 +4,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
@@ -19,12 +21,15 @@ public class Student {
     private String rollNo ;
 
     private float score;
+    @Email(message = "Email should be valid")
+    private String email;
 
-    public Student(Long id, String name, String rollNo, float score) {
+    public Student(Long id, String name, String rollNo, float score,String email) {
         this.id = id;
         this.name = name;
         this.rollNo = rollNo;
         this.score = score;
+        this.email = email;
     }
 
     public Student() {
@@ -60,5 +65,13 @@ public class Student {
 
     public void setScore(float score) {
         this.score = score;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 }

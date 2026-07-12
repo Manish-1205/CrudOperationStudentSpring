@@ -11,7 +11,7 @@ public class StudentMapper {
         studentRes.setName(studentRequestDto.getName());
         studentRes.setScore(studentRequestDto.getScore());
         studentRes.setRollNo(studentRequestDto.getRollNo());
-
+        studentRes.setEmail(studentRes.getEmail());
         return studentRes;
     }
 
@@ -22,6 +22,7 @@ public class StudentMapper {
         studentResponseDto.setName(studentReq.getName());
         studentResponseDto.setRollNo(studentReq.getRollNo());
         studentResponseDto.setScore(studentReq.getScore());
+        studentResponseDto.setEmail(studentResponseDto.getEmail());
 
         return studentResponseDto;
     }

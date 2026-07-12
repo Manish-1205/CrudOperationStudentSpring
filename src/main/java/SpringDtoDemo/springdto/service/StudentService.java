@@ -6,7 +6,9 @@ import SpringDtoDemo.springdto.dto.StudentRequestDto;
 import SpringDtoDemo.springdto.dto.StudentResponseDto;
 import SpringDtoDemo.springdto.entity.Student;
 import SpringDtoDemo.springdto.repository.StudentRepository;
+import org.springframework.boot.context.config.ConfigDataResourceNotFoundException;
 import org.springframework.stereotype.Service;
+import SpringDtoDemo.springdto.exception.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,9 +31,12 @@ public class StudentService {
         return StudentMapper.toResponseDto(studentDto);
     }
 
-    public Optional<StudentResponseDto> getStudent(Long id) {
-        return studentRepository.findById(id)
-                .map(StudentMapper::toResponseDto);
+    public Optional<StudentResponseDto> getStudent(Long id) throws ResourceNotFoundException {
+        Student studentRes = studentRepository.findById(id).orElseThrow(()
+                -> new ResourceNotFoundException("Student with id "+ id + " not exists"));
+
+        return Optional.of(StudentMapper.toResponseDto(studentRes));
+
     }
 
     public List<StudentResponseDto> getAllStudent() {
@@ -55,7 +60,7 @@ public class StudentService {
         if(!exists)return null;
 
         Student newStudent = new Student(id ,studentReq.getName(),
-                studentReq.getRollNo(),studentReq.getScore());
+                studentReq.getRollNo(),studentReq.getScore(),studentReq.getEmail());
 
         studentRepository.save(newStudent);
 

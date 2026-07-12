@@ -4,6 +4,7 @@ package SpringDtoDemo.springdto.controller;
 import SpringDtoDemo.springdto.dto.StudentRequestDto;
 import SpringDtoDemo.springdto.dto.StudentResponseDto;
 import SpringDtoDemo.springdto.entity.Student;
+import SpringDtoDemo.springdto.exception.ResourceNotFoundException;
 import SpringDtoDemo.springdto.service.StudentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,20 +21,20 @@ public class StudentController {
         this.studentService = studentService;
     }
 
-    @PostMapping("/create")
+    @PostMapping
     public ResponseEntity<StudentResponseDto> createStudent(@RequestBody StudentRequestDto studentReq){
         StudentResponseDto studentRes = studentService.createStudent(studentReq);
         return ResponseEntity.ok(studentRes);
     }
 
-    @GetMapping("/get/{id}")
-    public ResponseEntity<Optional<StudentResponseDto>> getStudent(@PathVariable Long id){
+    @GetMapping("/{id}")
+    public ResponseEntity<Optional<StudentResponseDto>> getStudent(@PathVariable Long id) throws ResourceNotFoundException {
         Optional<StudentResponseDto> studentRes = studentService.getStudent(id);
         if(studentRes==null)return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         return ResponseEntity.ok(studentRes);
     }
 
-    @GetMapping("/getAll")
+    @GetMapping
     public ResponseEntity<List<StudentResponseDto>> getAllStudents(){
         List<StudentResponseDto> studentList = studentService.getAllStudent();
         return ResponseEntity.ok(studentList);
